@@ -1,0 +1,7 @@
+#!/bin/bash
+# Kurulumdan önce: eski panel dosyalarını tamamen sil (imza dosya kümesine bağlı; eski sürümden
+# kalan tek dosya imzayı bozar). Python'u da baştan kur. İndirilen modeller kullanıcının
+# klasöründe olduğu için dokunulmaz.
+rm -rf "/Library/Application Support/Adobe/CEP/extensions/com.fikr.altyazi"
+rm -rf "/Library/Application Support/FikrAltyazi/motor/python"
+exit 0

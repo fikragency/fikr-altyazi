@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>Fikr Altyazı</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+    <symbol id="i-ara" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-dalga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></symbol>
+    <symbol id="i-birlestir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v5l4 4 4-4V4M12 13v7"/></symbol>
+    <symbol id="i-kalem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></symbol>
+    <symbol id="i-sil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
+    <symbol id="i-nokta" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+    <symbol id="i-disari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+    <symbol id="i-iceri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 14v6h14v-6"/></symbol>
+    <symbol id="i-yenile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-kaydet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="uygulama">
+    <header class="baslik">
+        <div class="marka"><i></i>Altyazı</div>
+        <div class="comp-hap" id="compHap" title="Etkin kompozisyon — yenilemek için tıkla"><span id="compAd">Kompozisyon yok</span></div>
+    </header>
+
+    <nav class="sekmeler">
+        <button class="sekme secili" data-sekme="dokum">Döküm</button>
+        <button class="sekme" data-sekme="metin" disabled>Metin <span class="sayi" id="sayiMetin">0</span></button>
+        <button class="sekme" data-sekme="efekt">Efekt</button>
+        <button class="sekme" data-sekme="ses">Ses</button>
+        <button class="sekme" data-sekme="stil">Stil</button>
+    </nav>
+
+    <main class="govde" id="govde">
+
+        <!-- ================================================= DÖKÜM -->
+        <section class="bolum secili" data-bolum="dokum">
+            <div class="kurulum gizli" id="kurulum">
+                <div class="kurulum-baslik">İlk kurulum</div>
+                <p class="alt-metin" id="kurulumAciklama">Yapay zekâ modelleri bir kez indirilir; sonra her şey internetsiz çalışır.</p>
+                <div id="kurulumSatirlari"></div>
+            </div>
+            <h1 class="buyuk-baslik">Sesi yazıya dök</h1>
+            <p class="alt-metin">Yapay zekâ bu bilgisayarda çalışır; ses hiçbir yere gönderilmez.</p>
+
+            <div class="etiket">Ses kaynağı</div>
+            <div class="kartlar">
+                <div class="kart secili" data-kaynak="katman">
+                    <span class="nokta"></span>
+                    <b>Seçili katman</b>
+                    <span id="katmanBilgi">Zaman çizelgesinde bir katman seç</span>
+                </div>
+                <div class="kart" data-kaynak="comp">
+                    <span class="nokta"></span>
+                    <b>Kompozisyonun sesi</b>
+                    <span>Tüm katmanların karışımı · çalışma alanı</span>
+                </div>
+            </div>
+
+            <div class="etiket">Konuşma dili</div>
+            <div class="haplar" data-secici="dil">
+                <button class="secenek secili" data-deger="tr">Türkçe</button>
+                <button class="secenek" data-deger="en">English</button>
+                <button class="secenek" data-deger="ar">العربية</button>
+                <button class="secenek" data-deger="otomatik">Otomatik</button>
+            </div>
+
+            <div class="etiket">Kalite <small id="kaliteNot">en doğru sonuç</small></div>
+            <div class="haplar" data-secici="model">
+                <button class="secenek secili" data-deger="large-v3">En iyi</button>
+                <button class="secenek" data-deger="large-v3-turbo">Hızlı</button>
+            </div>
+
+            <div class="etiket">Özel adlar <small>isteğe bağlı</small></div>
+            <textarea id="sozluk" rows="2" placeholder="Örn: ABC Yapı, Ayşe Yılmaz, İstanbul…"></textarea>
+            <div class="ipucu">Marka ve yer adlarını virgülle yaz; yapay zekâ bunları doğru yazmaya çalışır.</div>
+
+            <div class="dugme-sirasi" style="margin-top:18px">
+                <button class="dugme sari" id="dokBaslat"><svg><use href="#i-dalga"/></svg>Yazıya dök</button>
+                <button class="dugme hayalet gizli" id="dokIptal">Durdur</button>
+            </div>
+
+            <div class="ilerleme" id="ilerleme">
+                <div class="ust"><b id="ilerlemeDurum">Hazırlanıyor</b><span id="ilerlemeSure"></span></div>
+                <div class="cubuk" id="cubuk"><i id="cubukDolgu"></i></div>
+            </div>
+        </section>
+
+        <!-- ================================================= METİN -->
+        <section class="bolum" data-bolum="metin">
+            <div class="diller" id="diller"></div>
+            <div class="ceviri-kutusu" id="ceviriKutusu">
+                <div class="etiket" style="margin-top:0">Hangi dile? <small id="ceviriNot">yerel çeviri · internetsiz</small></div>
+                <div class="haplar" id="ceviriHedef">
+                    <button class="secenek" data-deger="en">English</button>
+                    <button class="secenek" data-deger="ar">العربية</button>
+                    <button class="secenek" data-deger="tr">Türkçe</button>
+                    <button class="secenek" data-deger="de">Deutsch</button>
+                    <button class="secenek" data-deger="fr">Français</button>
+                    <button class="secenek" data-deger="es">Español</button>
+                    <button class="secenek" data-deger="ru">Русский</button>
+                </div>
+                <div class="etiket">Çeviren</div>
+                <div class="haplar" id="ceviriMotor">
+                    <button class="secenek secili" data-deger="yerel">Bu bilgisayar</button>
+                    <button class="secenek" data-deger="claude">Claude</button>
+                </div>
+                <div class="dugme-sirasi" style="margin-top:14px">
+                    <button class="dugme sari kucuk" id="ceviriBaslat">Çevir</button>
+                    <button class="dugme hayalet kucuk" id="ceviriKapat">Vazgeç</button>
+                    <span class="ipucu" id="ceviriDurum" style="margin:0"></span>
+                </div>
+            </div>
+            <div class="arac-cubugu">
+                <div class="arama">
+                    <svg><use href="#i-ara"/></svg>
+                    <input type="text" id="bul" placeholder="Bul…">
+                </div>
+                <button class="dugme hayalet kucuk" id="gozdenGecir" title="Claude, bağlama uymayan (yanlış duyulmuş) kelimeleri önersin">Gözden geçir</button>
+                <button class="dugme hayalet kucuk" id="degistirAc" title="Bul ve değiştir">Değiştir</button>
+                <button class="dugme hayalet kucuk" id="yenidenBol" title="Stilin bölme kurallarıyla baştan böl"><svg><use href="#i-yenile"/></svg></button>
+            </div>
+            <div class="degistir-satiri" id="degistirSatiri">
+                <input type="text" id="degistirYeni" placeholder="Yerine…">
+                <button class="dugme hayalet kucuk" id="degistirTumu">Tümü</button>
+            </div>
+            <div class="ozet" id="ozet"></div>
+            <div class="liste" id="liste"></div>
+            <div class="bos gizli" id="metinBos">
+                <div class="buyuk-baslik">Henüz metin yok</div>
+                <div>Döküm sekmesinden sesi yazıya dök ya da bir SRT dosyası al.</div>
+            </div>
+        </section>
+
+        <!-- ================================================= EFEKT -->
+        <section class="bolum" data-bolum="efekt">
+            <h1 class="buyuk-baslik">Altyazıyı zenginleştir</h1>
+            <p class="alt-metin">Öneriler Metin sekmesinde kelime kelime görünür; tıklayıp değiştirebilirsin.</p>
+
+            <details class="grup" open>
+                <summary>Anahtar kelime <small id="sayiVurgu"></small></summary>
+                <div class="grup-ic">
+                    <div class="alan"><label>Göster</label><label class="anahtar"><input type="checkbox" data-alan="vurgu.acik"><i></i></label></div>
+                    <div class="alan"><label>Renk</label><div class="yan"><label class="renk"><input type="color" data-alan="vurgu.renk"><i></i></label><span class="renk-kod"></span></div></div>
+                    <div class="alan"><label>Büyüme</label><div class="kaydirici"><input type="range" min="100" max="130" step="1" data-alan="vurgu.olcek"><output></output></div></div>
+                    <div class="alan"><label>Sıklık</label>
+                        <div class="haplar" data-efekt-secici="vurguSiklik">
+                            <button class="secenek" data-deger="az">Az</button>
+                            <button class="secenek" data-deger="orta">Orta</button>
+                            <button class="secenek" data-deger="cok">Çok</button>
+                        </div></div>
+                    <div class="dugme-sirasi">
+                        <button class="dugme sari kucuk" id="vurguOner">Otomatik seç</button>
+                        <button class="dugme hayalet kucuk" id="vurguTemizle">Temizle</button>
+                    </div>
+                </div>
+            </details>
+
+            <details class="grup" open>
+                <summary>Emoji <small id="sayiEmoji"></small></summary>
+                <div class="grup-ic">
+                    <div class="alan"><label>Göster</label><label class="anahtar"><input type="checkbox" data-alan="emoji.acik"><i></i></label></div>
+                    <div class="alan"><label>Boyut</label><div class="kaydirici"><input type="range" min="80" max="300" step="5" data-alan="emoji.olcek"><output></output></div></div>
+                    <div class="alan"><label>Yer</label>
+                        <div class="haplar" data-alan-secici="emoji.konum">
+                            <button class="secenek" data-deger="ust">Üstte</button>
+                            <button class="secenek" data-deger="alt">Altta</button>
+                        </div></div>
+                    <div class="alan"><label>Sıklık</label>
+                        <div class="haplar" data-efekt-secici="emojiSiklik">
+                            <button class="secenek" data-deger="az">Az</button>
+                            <button class="secenek" data-deger="orta">Orta</button>
+                            <button class="secenek" data-deger="cok">Çok</button>
+                        </div></div>
+                    <div class="dugme-sirasi">
+                        <button class="dugme sari kucuk" id="emojiOner">Otomatik ekle</button>
+                        <button class="dugme hayalet kucuk" id="emojiTemizle">Temizle</button>
+                    </div>
+                </div>
+            </details>
+
+            <details class="grup" open>
+                <summary>Sansür <small id="sayiSansur"></small></summary>
+                <div class="grup-ic">
+                    <div class="alan"><label>Kapsam</label>
+                        <div class="haplar" data-efekt-secici="sansurSeviye">
+                            <button class="secenek" data-deger="sert">Küfürler</button>
+                            <button class="secenek" data-deger="hafif">+ hakaretler</button>
+                        </div></div>
+                    <div class="alan"><label>Yazıda</label>
+                        <div class="haplar" data-efekt-secici="sansurBicim">
+                            <button class="secenek" data-deger="yildiz">k*****</button>
+                            <button class="secenek" data-deger="tam">******</button>
+                            <button class="secenek" data-deger="isaret">#$@!&amp;%</button>
+                        </div></div>
+                    <div class="alan"><label>Seste</label>
+                        <div class="haplar" data-efekt-secici="sansurSes">
+                            <button class="secenek" data-deger="yok">Dokunma</button>
+                            <button class="secenek" data-deger="sessiz">Kıs</button>
+                            <button class="secenek" data-deger="bip">Bip</button>
+                        </div></div>
+                    <div class="alan"><label>Ek kelimeler</label>
+                        <input type="text" id="sansurOzel" placeholder="virgülle; tam kelime için =kelime"></div>
+                    <div class="dugme-sirasi">
+                        <button class="dugme sari kucuk" id="sansurTara">Tara</button>
+                        <button class="dugme hayalet kucuk" id="sansurTemizle">Temizle</button>
+                    </div>
+                </div>
+            </details>
+
+            <details class="grup" id="grupClaude">
+                <summary>Claude ile daha iyi <small id="claudeDurum">kapalı</small></summary>
+                <div class="grup-ic">
+                    <div class="ipucu" style="margin:0">Açıkken çeviri ve öneriler Claude'dan gelir: bağlamı anlar, özel adları korur. Yalnızca metin gönderilir, ses gönderilmez. Kendi Anthropic API anahtarınla çalışır (console.anthropic.com); 2 dakikalık video için birkaç sent tutar.</div>
+                    <div class="alan"><label>API anahtarı</label>
+                        <div class="anahtar-giris">
+                            <input type="text" id="claudeAnahtar" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" style="-webkit-text-security:disc">
+                            <button class="dugme kucuk" id="claudeKaydet" disabled>Kaydet</button></div></div>
+                    <div class="baglanti" id="claudeAnahtarDurum" data-durum="bos">Anahtar: console.anthropic.com › API Keys</div>
+                    <div class="alan"><label>Önerilerde kullan</label><label class="anahtar"><input type="checkbox" id="claudeOner"><i></i></label></div>
+                </div>
+            </details>
+        </section>
+
+        <!-- ================================================= SES -->
+        <section class="bolum" data-bolum="ses">
+            <h1 class="buyuk-baslik">Seslendir</h1>
+            <p class="alt-metin">ElevenLabs sesleriyle. Harcama ElevenLabs karakter kredinden düşer.</p>
+
+            <div class="ses-hesap" id="sesHesap">
+                <div class="alan"><label>API anahtarı</label>
+                    <div class="anahtar-giris">
+                        <input type="text" id="elevenAnahtar" placeholder="ElevenLabs anahtarı" autocomplete="off" spellcheck="false" style="-webkit-text-security:disc">
+                        <button class="dugme kucuk" id="elevenKaydetDugme" disabled>Kaydet</button></div></div>
+                <div class="baglanti" id="elevenDurum" data-durum="bos">Anahtar: elevenlabs.io › Profil › API Keys</div>
+            </div>
+
+            <div id="sesAyarlari" class="gizli">
+                <div class="etiket">Ne okunsun?</div>
+                <div class="haplar" id="sesKaynak">
+                    <button class="secenek" data-deger="serbest">Yazdığım metin</button>
+                    <button class="secenek" data-deger="iz">Altyazıdaki metin</button>
+                </div>
+
+                <div id="sesSerbest">
+                    <textarea id="sesMetin" rows="5" placeholder="Seslendirilecek metni yaz ya da yapıştır…"></textarea>
+                    <div class="ipucu">Önce dinlersin; beğendiğini AE'de zaman imlecinin olduğu yere eklersin.</div>
+                    <div class="alan" style="margin-top:12px"><label>Dil</label>
+                        <select id="sesDil">
+                            <option value="tr">Türkçe</option><option value="en">English</option><option value="ar">العربية</option>
+                            <option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option>
+                            <option value="ru">Русский</option><option value="">Otomatik</option>
+                        </select></div>
+                    <div class="alan"><label>Altyazısını da çıkar</label><label class="anahtar"><input type="checkbox" id="sesAltyazi"><i></i></label></div>
+                </div>
+
+                <div id="sesIzden" class="gizli">
+                    <div class="ipucu" id="sesIzBilgi" style="margin-top:0"></div>
+                    <div class="alan" style="margin-top:10px"><label>Altyazıyı sese eşitle</label><label class="anahtar"><input type="checkbox" id="sesEsitle"><i></i></label></div>
+                    <div class="alan"><label>Orijinal ses</label>
+                        <div class="haplar" id="sesOrijinal">
+                            <button class="secenek" data-deger="birak">Bırak</button>
+                            <button class="secenek" data-deger="kis">Kıs</button>
+                            <button class="secenek" data-deger="kapat">Kapat</button>
+                        </div></div>
+                </div>
+
+                <div class="etiket">Ses <small id="sesSayisi"></small></div>
+                <div class="yan" style="display:flex;gap:6px">
+                    <select id="sesSec"></select>
+                    <button class="dugme hayalet kucuk" id="sesDinle" title="Örneği dinle">▶</button>
+                </div>
+                <div class="etiket">Model</div>
+                <select id="sesModel"></select>
+                <div class="ipucu gizli" id="sesModelNot"></div>
+
+                <details class="grup" style="margin-top:12px">
+                    <summary>Ses ayarları</summary>
+                    <div class="grup-ic">
+                        <div class="alan"><label>Hız</label><div class="kaydirici"><input type="range" min="0.7" max="1.2" step="0.01" data-ses="speed"><output></output></div></div>
+                        <div class="alan"><label>İstikrar</label><div class="kaydirici"><input type="range" min="0" max="1" step="0.05" data-ses="stability"><output></output></div></div>
+                        <div class="alan"><label>Benzerlik</label><div class="kaydirici"><input type="range" min="0" max="1" step="0.05" data-ses="similarity_boost"><output></output></div></div>
+                        <div class="alan"><label>Canlılık</label><div class="kaydirici"><input type="range" min="0" max="1" step="0.05" data-ses="style"><output></output></div></div>
+                        <div class="ipucu">İstikrar düşük: daha duygulu ama değişken. Canlılık yüksek: daha vurgulu, biraz daha yavaş üretim.</div>
+                    </div>
+                </details>
+
+                <div class="dugme-sirasi" style="margin-top:14px">
+                    <button class="dugme sari" id="sesBaslat">Seslendir</button>
+                    <span class="ipucu" id="sesMaliyet" style="margin:0"></span>
+                </div>
+                <div class="ilerleme" id="sesIlerleme">
+                    <div class="ust"><b id="sesIlerlemeDurum">Hazırlanıyor</b><span></span></div>
+                    <div class="cubuk"><i id="sesCubuk"></i></div>
+                </div>
+                <div class="denemeler gizli" id="sesDenemeler"></div>
+
+                <details class="grup" id="grupEfekt" style="margin-top:16px">
+                    <summary>Efekt sesleri <small>pop, whoosh, ding…</small></summary>
+                    <div class="grup-ic">
+                        <div class="ipucu" style="margin-top:0">▶ dinle · <b>+</b> zaman imlecinin olduğu yere ekle · ↻ yeniden üret</div>
+                        <div id="efektListesi"></div>
+                        <div class="alan"><label>Ses seviyesi</label><div class="kaydirici"><input type="range" min="-30" max="0" step="1" id="efektSeviye"><output></output></div></div>
+
+                        <div class="alt-kart">
+                            <div class="alt-baslik">Kendi efektini üret</div>
+                            <textarea id="ozelIstem" rows="2" placeholder="Nasıl bir ses? Örn: eski kapı gıcırtısı, yavaş kalp atışı, uzaktan gök gürültüsü"></textarea>
+                            <div class="alan"><label>Ad</label><input type="text" id="ozelAd" placeholder="Boş bırakırsan tariften alınır"></div>
+                            <div class="alan"><label>Süre</label>
+                                <select id="ozelSure">
+                                    <option value="0">Otomatik</option><option value="0.5">0,5 sn</option><option value="1">1 sn</option>
+                                    <option value="2">2 sn</option><option value="3">3 sn</option><option value="5">5 sn</option><option value="10">10 sn</option>
+                                </select></div>
+                            <div class="dugme-sirasi">
+                                <button class="dugme sari kucuk" id="ozelUret">Üret</button>
+                                <span class="ipucu" id="ozelNot" style="margin:0">Türkçe yazabilirsin; tarif İngilizceye çevrilip öyle gönderilir.</span>
+                            </div>
+                        </div>
+
+                        <div class="alt-kart">
+                            <div class="alt-baslik">Altyazıya otomatik yerleştir</div>
+                            <div class="ipucu" style="margin-top:-4px">Seçtiğin ses, her altyazının girişinde, her emojide ya da her anahtar kelimede kendiliğinden çalar. Tek tek eklemek için yukarıdaki <b>+</b>'yı kullan.</div>
+                            <div class="alan"><label>Altyazı girişi</label><select data-efekt-olay="giris"></select></div>
+                            <div class="alan"><label>Emoji</label><select data-efekt-olay="emoji"></select></div>
+                            <div class="alan"><label>Anahtar kelime</label><select data-efekt-olay="vurgu"></select></div>
+                            <div class="dugme-sirasi">
+                                <button class="dugme sari kucuk" id="efektYerlestir">Efektleri yerleştir</button>
+                                <button class="dugme hayalet kucuk" id="efektKaldir">Otomatikleri kaldır</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ================================================= STİL -->
+        <section class="bolum" data-bolum="stil">
+            <div class="onizleme" id="onizleme">
+                <span class="etiket-hap" id="onizlemeEtiket">Önizleme</span>
+                <div class="sahne-yazi" id="sahneYazi"></div>
+            </div>
+
+            <div class="stil-kartlari" id="stilKartlari"></div>
+
+            <details class="grup" open>
+                <summary>Yazı</summary>
+                <div class="grup-ic">
+                    <div class="alan"><label>Yazı tipi</label>
+                        <div class="yan"><select id="fAile"></select><select id="fBicem" style="max-width:44%"></select></div></div>
+                    <div class="alan"><label>Boyut</label><div class="kaydirici"><input type="range" min="24" max="160" step="1" data-alan="boyut"><output></output></div></div>
+                    <div class="alan"><label>Harf aralığı</label><div class="kaydirici"><input type="range" min="-60" max="120" step="5" data-alan="izleme"><output></output></div></div>
+                    <div class="alan"><label>Satır aralığı</label><div class="kaydirici"><input type="range" min="0.9" max="1.6" step="0.02" data-alan="satirAraligi"><output></output></div></div>
+                    <div class="alan"><label>Büyük harf</label><label class="anahtar"><input type="checkbox" data-alan="buyukHarf"><i></i></label></div>
+                    <div class="alan"><label>Noktalamayı gizle</label><label class="anahtar"><input type="checkbox" data-alan="noktalamaGizle"><i></i></label></div>
+                </div>
+            </details>
+
+            <details class="grup" open>
+                <summary>Renk</summary>
+                <div class="grup-ic">
+                    <div class="alan"><label>Yazı</label><div class="yan"><label class="renk"><input type="color" data-alan="dolgu"><i></i></label><span class="renk-kod"></span></div></div>
+                    <div class="alan"><label>Kontur</label><div class="yan">
+                        <label class="anahtar"><input type="checkbox" data-alan="kontur.acik"><i></i></label>
+                        <label class="renk"><input type="color" data-alan="kontur.renk"><i></i></label>
+                        <div class="kaydirici" style="flex:1"><input type="range" min="1" max="30" step="1" data-alan="kontur.kalinlik"><output></output></div></div></div>
+                    <div class="alan"><label>Gölge</label><div class="yan">
+                        <label class="anahtar"><input type="checkbox" data-alan="golge.acik"><i></i></label>
+                        <div class="kaydirici" style="flex:1"><input type="range" min="0" max="100" step="5" data-alan="golge.opaklik"><output></output></div></div></div>
+                    <div class="alan"><label>Arka kutu</label><div class="yan">
+                        <label class="anahtar"><input type="checkbox" data-alan="kutu.acik"><i></i></label>
+                        <label class="renk"><input type="color" data-alan="kutu.renk"><i></i></label>
+                        <div class="kaydirici" style="flex:1"><input type="range" min="10" max="100" step="5" data-alan="kutu.opaklik"><output></output></div></div></div>
+                </div>
+            </details>
+
+            <details class="grup" open id="grupVurgu">
+                <summary>Konuşulan kelime <small>reels</small></summary>
+                <div class="grup-ic">
+                    <div class="alan"><label>Kelime kelime</label><label class="anahtar"><input type="checkbox" data-alan="kelimeTuru"><i></i></label></div>
+                    <div class="alan vurgu-alani"><label>Renk</label><div class="yan">
+                        <label class="anahtar"><input type="checkbox" data-alan="aktif.renkAcik"><i></i></label>
+                        <label class="renk"><input type="color" data-alan="aktif.renk"><i></i></label></div></div>
+                    <div class="alan vurgu-alani"><label>Büyüme</label><div class="kaydirici"><input type="range" min="100" max="130" step="1" data-alan="aktif.olcek"><output></output></div></div>
+                    <div class="alan vurgu-alani"><label>Arkasında kutu</label><div class="yan">
+                        <label class="anahtar"><input type="checkbox" data-alan="aktif.kutu.acik"><i></i></label>
+                        <label class="renk"><input type="color" data-alan="aktif.kutu.renk"><i></i></label></div></div>
+                    <div class="alan vurgu-alani"><label>Gelecek kelimeler</label>
+                        <div class="haplar" data-alan-secici="gelecek.mod">
+                            <button class="secenek" data-deger="goster">Göster</button>
+                            <button class="secenek" data-deger="soluk">Soluk</button>
+                            <button class="secenek" data-deger="gizle">Gizle</button>
+                        </div></div>
+                </div>
+            </details>
+
+            <details class="grup">
+                <summary>Hareket</summary>
+                <div class="grup-ic">
+                    <div class="alan"><label>Altyazı girişi</label>
+                        <div class="haplar" data-alan-secici="giris.tur">
+                            <button class="secenek" data-deger="yok">Yok</button>
+                            <button class="secenek" data-deger="solma">Solma</button>
+                            <button class="secenek" data-deger="pop">Pop</button>
+                            <button class="secenek" data-deger="yukari">Yukarı</button>
+                        </div></div>
+                    <div class="alan vurgu-alani"><label>Kelime girişi</label>
+                        <div class="haplar" data-alan-secici="kelimeGiris.tur">
+                            <button class="secenek" data-deger="yok">Yok</button>
+                            <button class="secenek" data-deger="pop">Pop</button>
+                            <button class="secenek" data-deger="yukari">Yukarı</button>
+                        </div></div>
+                    <div class="alan"><label>Çıkış solması</label><label class="anahtar"><input type="checkbox" data-alan="cikisAcik"><i></i></label></div>
+                </div>
+            </details>
+
+            <details class="grup">
+                <summary>Yerleşim ve bölme</summary>
+                <div class="grup-ic">
+                    <div class="alan"><label>Dikey konum</label><div class="kaydirici"><input type="range" min="0.1" max="0.95" step="0.01" data-alan="konum.y"><output></output></div></div>
+                    <div class="alan"><label>Hiza</label>
+                        <div class="haplar" data-alan-secici="dikeyHiza">
+                            <button class="secenek" data-deger="alt">Alt satıra</button>
+                            <button class="secenek" data-deger="orta">Ortaya</button>
+                        </div></div>
+                    <div class="alan"><label>Satırda harf</label><div class="kaydirici"><input type="range" min="8" max="60" step="1" data-alan="bolme.maxKarakter"><output></output></div></div>
+                    <div class="alan"><label>Satır sayısı</label><div class="kaydirici"><input type="range" min="1" max="3" step="1" data-alan="bolme.maxSatir"><output></output></div></div>
+                    <div class="alan"><label>Kelime sınırı</label><div class="kaydirici"><input type="range" min="0" max="8" step="1" data-alan="bolme.maxKelime"><output></output></div></div>
+                    <div class="ipucu" id="bolmeIpucu">Bölme kuralı değişince metin yeniden bölünür; elle yaptığın bölmeler sıfırlanır.</div>
+                </div>
+            </details>
+
+            <div class="dugme-sirasi sag" style="margin-top:12px">
+                <button class="dugme hayalet kucuk" id="stilKaydet"><svg><use href="#i-kaydet"/></svg>Stili kaydet</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="alt">
+        <div class="durum-yazi" id="durumYazi">Kurulu altyazı yok</div>
+        <div class="menu-dugmesi">
+            <button class="ikon-dugme" id="menuAc" title="Diğer"><svg><use href="#i-nokta"/></svg></button>
+            <div class="menu" id="menu">
+                <button id="srtVer"><svg><use href="#i-disari"/></svg>SRT olarak dışa ver</button>
+                <button id="srtAl"><svg><use href="#i-iceri"/></svg>SRT dosyası al</button>
+                <hr>
+                <button id="kayitliYukle"><svg><use href="#i-yenile"/></svg>Kurulu altyazıyı düzenle</button>
+            </div>
+        </div>
+        <button class="dugme yesil" id="kur" disabled>Kompozisyona ekle</button>
+    </footer>
+</div>
+
+<div class="bildirim" id="bildirim"><i></i><span></span><button class="gizli"></button></div>
+
+<div class="kelime-menu" id="kelimeMenu">
+    <div class="km-ust">
+        <button class="km-dugme" data-km="vurgu"><span class="km-nokta vurgu"></span>Vurgula</button>
+        <button class="km-dugme" data-km="sansur"><span class="km-nokta sansur"></span>Sansürle</button>
+        <button class="km-dugme" data-km="emojiYok" title="Emojiyi kaldır">Emojisiz</button>
+    </div>
+    <div class="km-emojiler" id="kmEmojiler"></div>
+</div>
+
+<script src="js/bolucu.js"></script>
+<script src="js/stiller.js"></script>
+<script src="js/emoji.js"></script>
+<script src="js/sansur.js"></script>
+<script src="js/oneri.js"></script>
+<script src="js/paket.js"></script>
+<script src="js/srt.js"></script>
+<script src="js/kopru.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/onizleme.js"></script>
+<script src="js/uygulama.js"></script>
+</body>
+</html>

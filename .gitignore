@@ -1,0 +1,30 @@
+# Gizli: imza sertifikası ve şifresi, anahtarlar asla depoya girmez
+paketle/imza/
+*.p12
+*.pfx
+*.key
+*.pem
+sifre*.txt
+.env*
+
+# Büyük ikili araçlar (CONTRIBUTING.md'ye bak)
+paketle/araclar/
+
+# Çıktılar
+dist/
+_acik-depo/
+
+# Yerel Python ortamları, modeller, NVIDIA kütüphaneleri
+motor/.venv/
+motor/.df311/
+motor/modeller/
+motor/gpu/
+__pycache__/
+*.pyc
+
+# Yerel test: kişisel ve müşteri dosyaları
+test/
+*.aep
+*.aep Logs/
+Adobe After Effects Auto-Save/
+panel/.debug
