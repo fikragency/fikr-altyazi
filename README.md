@@ -2,7 +2,7 @@
 
 **Free, automatic captions for After Effects. Runs on your own computer: no account, no subscription, no internet needed.**
 
-[Türkçe](BENIOKU.md)
+▶ **[Watch the intro video on YouTube](https://youtu.be/sW0M-8Ss5K8)** (1:31, English captions) · [Türkçe](BENIOKU.md)
 
 ![Fikr Altyazı: transcribe, fix, pick a style, add to the composition](docs/demo.gif)
 

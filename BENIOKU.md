@@ -2,7 +2,7 @@
 
 **After Effects için ücretsiz, otomatik altyazı. Bilgisayarında çalışır; hesap, abonelik, internet gerekmez.**
 
-[English](README.md)
+▶ **[Tanıtım videosunu YouTube'da izle](https://youtu.be/sW0M-8Ss5K8)** (1:31) · [English](README.md)
 
 ![Fikr Altyazı: yazıya dök, düzelt, stil seç, kompozisyona ekle](docs/demo.gif)
 
